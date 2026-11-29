@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithms Practice</title>
+<style>
+  :root { --ink:#1d2a36; --muted:#5b6b7a; --blue:#2d5a7b; --line:#cfdbe6; --bg:#f6f8fa; --card:#fff; --ok:#1e7a46; --no:#b03a2e; --hint:#fff7e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--blue); color:#fff; padding:20px 16px 14px; }
+  header h1 { margin:0 0 4px; font-size:1.5rem; }
+  header p { margin:0; opacity:.9; font-size:.95rem; }
+  .prog { margin-top:10px; font-size:.9rem; }
+  .bar { height:8px; background:rgba(255,255,255,.3); border-radius:4px; margin-top:4px; overflow:hidden; max-width:420px; }
+  .bar i { display:block; height:100%; width:0; background:#fff; transition:width .3s; }
+  nav { display:flex; gap:6px; overflow-x:auto; padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  .tab { flex:none; border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 12px; border-radius:18px; font-size:.9rem; cursor:pointer; }
+  .tab.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .cnt { margin-left:6px; font-size:.8rem; opacity:.8; }
+  main { max-width:820px; margin:0 auto; padding:16px; }
+  h2 { color:var(--blue); margin:6px 0 10px; }
+  .rem { background:#eaf1f7; border-left:4px solid var(--blue); padding:10px 12px; border-radius:4px; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:12px; }
+  .card.done { border-color:var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+  .qh { display:flex; gap:10px; align-items:flex-start; }
+  .num { flex:none; width:28px; height:28px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center; font-size:.85rem; font-weight:bold; }
+  .q { font-size:1.08rem; padding-top:2px; }
+  .inputs { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:12px 0 4px 38px; }
+  .inputs label { font-size:.92rem; color:var(--muted); display:flex; align-items:center; gap:6px; }
+  .inputs input { width:96px; padding:6px 8px; border:1px solid #9fb2c4; border-radius:6px; font-size:1rem; }
+  .inputs input.ok { border-color:var(--ok); background:#eaf7ef; }
+  .inputs input.no { border-color:var(--no); background:#fbecea; }
+  .fb { font-size:.92rem; font-weight:600; }
+  .fb.ok { color:var(--ok); } .fb.no { color:var(--no); }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .tools { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0 38px; }
+  .btn { border:1px solid var(--blue); background:var(--blue); color:#fff; border-radius:6px; padding:6px 12px; font-size:.9rem; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--blue); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.tiny { padding:3px 10px; font-size:.82rem; background:#fff; color:var(--ok); border-color:var(--ok); }
+  .card.done .btn.tiny { background:var(--ok); color:#fff; }
+  .hint { background:var(--hint); border:1px solid #f0dfa8; border-radius:6px; padding:8px 10px; margin:10px 0 0 38px; }
+  .steps { margin:10px 0 0 38px; padding-left:20px; }
+  .steps li { margin:4px 0; padding:4px 8px; background:#f3f6f9; border-radius:4px; }
+  .ans { margin:10px 0 0 38px; padding:8px 10px; border:1px solid var(--ok); border-radius:6px; background:#f0f9f3; }
+  .self-mark { margin:10px 0 0 38px; }
+  .fr { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.9em; line-height:1.1; margin:0 2px; }
+  .fr > span { padding:0 3px; }
+  .fr > span + span { border-top:1px solid currentColor; }
+  sup, sub { font-size:.72em; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:20px 16px 30px; }
+  @media (max-width:520px) { .inputs, .tools, .hint, .steps, .ans, .self-mark { margin-left:0; } .q { font-size:1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logarithms Practice</h1>
+  <p>Practice for the exponents and logarithms quiz. Try each problem on paper first. Stuck? Use a hint, then reveal one step at a time.</p>
+  <div class="prog"><span id="done">0</span> of 39 problems done<div class="bar"><i id="barfill"></i></div></div>
+</header>
+<nav id="tabs"><button class='tab on' data-t='0'>1. Exponents<span class='cnt' data-c='0'></span></button><button class='tab' data-t='1'>2. Exponential and log form<span class='cnt' data-c='1'></span></button><button class='tab' data-t='2'>3. Log rules<span class='cnt' data-c='2'></span></button><button class='tab' data-t='3'>4. Log graphs<span class='cnt' data-c='3'></span></button><button class='tab' data-t='4'>5. Solving exponential and log equations<span class='cnt' data-c='4'></span></button><button class='tab' data-t='5'>6. Log scales<span class='cnt' data-c='5'></span></button></nav>
+<main>
+<section class='topic' id='t0' ><h2>1. Exponents</h2><div class='rem'><b>Remember:</b> Multiply powers: add exponents. Divide: subtract. Power of a power: multiply. Negative exponent: one over.</div><div class='card' id='p1'><div class='qh'><span class='num'>1</span><div class='q'>Evaluate 3<sup>4</sup>.</div></div><div class='inputs'><label>Your answer <input data-v='[81]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> 3<sup>4</sup> means 3 · 3 · 3 · 3.</div><ol class='steps'><li hidden>3 · 3 = 9</li><li hidden>9 · 3 = 27</li><li hidden>27 · 3 = 81</li></ol><div class='ans' hidden><b>Answer:</b> 81</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p2'><div class='qh'><span class='num'>2</span><div class='q'>Evaluate 10<sup>6</sup>.</div></div><div class='inputs'><label>Your answer <input data-v='[1000000]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> 10 to a power is 1 followed by that many zeros.</div><ol class='steps'><li hidden>10<sup>6</sup> has 6 zeros.</li></ol><div class='ans' hidden><b>Answer:</b> 1 000 000</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p3'><div class='qh'><span class='num'>3</span><div class='q'>Fill in the table for y = 3<sup>x</sup>.</div></div><div class='inputs'><label>x = −1 <input data-v='[0.3333333333333333]' inputmode='text' autocomplete='off'></label><label>x = 0 <input data-v='[1]' inputmode='text' autocomplete='off'></label><label>x = 1 <input data-v='[3]' inputmode='text' autocomplete='off'></label><label>x = 2 <input data-v='[9]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> A negative exponent means one over: 3<sup>−1</sup> = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span>.</div><ol class='steps'><li hidden>x = −1: 3<sup>−1</sup> = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span></li><li hidden>x = 0: anything to the power 0 is 1</li><li hidden>x = 1: 3</li><li hidden>x = 2: 9</li></ol><div class='ans' hidden><b>Answer:</b> <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span>, 1, 3, 9</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p4'><div class='qh'><span class='num'>4</span><div class='q'>Simplify (m<sup>3</sup>)<sup>4</sup>.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> A power of a power: multiply the exponents.</div><ol class='steps'><li hidden>3 · 4 = 12</li></ol><div class='ans' hidden><b>Answer:</b> m<sup>12</sup></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p5'><div class='qh'><span class='num'>5</span><div class='q'>Simplify <span class='fr'><span>a<sup>9</sup></span><span>a<sup>3</sup></span></span>.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Dividing powers with the same base: subtract the exponents.</div><ol class='steps'><li hidden>9 − 3 = 6</li></ol><div class='ans' hidden><b>Answer:</b> a<sup>6</sup></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p6'><div class='qh'><span class='num'>6</span><div class='q'>Evaluate 4<sup>−2</sup>.</div></div><div class='inputs'><label>Your answer <input data-v='[0.0625]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Negative exponent: one over the positive power.</div><ol class='steps'><li hidden>4<sup>−2</sup> = 1 ÷ 4<sup>2</sup></li><li hidden>4<sup>2</sup> = 16</li><li hidden>So 4<sup>−2</sup> = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>16</span></span></li></ol><div class='ans' hidden><b>Answer:</b> <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>16</span></span></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p7'><div class='qh'><span class='num'>7</span><div class='q'>Simplify <span class='fr'><span>(3x<sup>2</sup>y<sup>−1</sup>)<sup>2</sup></span><span>9xy<sup>3</sup></span></span>. Write it with positive exponents.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Do the top first: square every factor inside the brackets.</div><ol class='steps'><li hidden>Top: (3x<sup>2</sup>y<sup>−1</sup>)<sup>2</sup> = 9x<sup>4</sup>y<sup>−2</sup></li><li hidden>Divide the numbers: 9 ÷ 9 = 1</li><li hidden>x: x<sup>4</sup> ÷ x = x<sup>3</sup></li><li hidden>y: y<sup>−2</sup> ÷ y<sup>3</sup> = y<sup>−5</sup></li><li hidden>Make the exponent positive: y<sup>−5</sup> = 1 ÷ y<sup>5</sup></li></ol><div class='ans' hidden><b>Answer:</b> <span class='fr'><span>x<sup>3</sup></span><span>y<sup>5</sup></span></span></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div></section>
+<section class='topic' id='t1' hidden><h2>2. Exponential and log form</h2><div class='rem'><b>Remember:</b> log<sub>b</sub> N = k means b<sup>k</sup> = N. Ask: “the base to what power gives the number?”</div><div class='card' id='p8'><div class='qh'><span class='num'>8</span><div class='q'>Rewrite 4<sup>3</sup> = 64 in log form.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> The base of the power becomes the base of the log. The exponent is the answer.</div><ol class='steps'><li hidden>base 4, exponent 3, result 64</li><li hidden>log<sub>4</sub> 64 = 3</li></ol><div class='ans' hidden><b>Answer:</b> log<sub>4</sub> 64 = 3</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p9'><div class='qh'><span class='num'>9</span><div class='q'>Rewrite log<sub>5</sub> 125 = 3 in exponential form.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> The base stays the base. The log’s answer is the exponent.</div><ol class='steps'><li hidden>base 5, exponent 3</li><li hidden>5<sup>3</sup> = 125</li></ol><div class='ans' hidden><b>Answer:</b> 5<sup>3</sup> = 125</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p10'><div class='qh'><span class='num'>10</span><div class='q'>Evaluate log<sub>3</sub> 81.</div></div><div class='inputs'><label>Your answer <input data-v='[4]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> 3 to what power gives 81?</div><ol class='steps'><li hidden>3<sup>2</sup> = 9</li><li hidden>3<sup>3</sup> = 27</li><li hidden>3<sup>4</sup> = 81</li></ol><div class='ans' hidden><b>Answer:</b> 4</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p11'><div class='qh'><span class='num'>11</span><div class='q'>Evaluate log 0.001.</div></div><div class='inputs'><label>Your answer <input data-v='[-3]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> No base written means base 10. Write 0.001 as a power of 10.</div><ol class='steps'><li hidden>0.001 = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>1000</span></span></li><li hidden><span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>1000</span></span> = 10<sup>−3</sup></li><li hidden>So log 0.001 = −3</li></ol><div class='ans' hidden><b>Answer:</b> −3</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p12'><div class='qh'><span class='num'>12</span><div class='q'>Evaluate log<sub>7</sub> 1.</div></div><div class='inputs'><label>Your answer <input data-v='[0]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Anything to the power 0 is 1.</div><ol class='steps'><li hidden>7<sup>0</sup> = 1</li></ol><div class='ans' hidden><b>Answer:</b> 0</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p13'><div class='qh'><span class='num'>13</span><div class='q'>Evaluate log<sub>2</sub>(<span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>16</span></span>).</div></div><div class='inputs'><label>Your answer <input data-v='[-4]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Write <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>16</span></span> as a power of 2. A fraction means a negative exponent.</div><ol class='steps'><li hidden>16 = 2<sup>4</sup></li><li hidden><span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>16</span></span> = 2<sup>−4</sup></li></ol><div class='ans' hidden><b>Answer:</b> −4</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p14'><div class='qh'><span class='num'>14</span><div class='q'>Evaluate log<sub>8</sub> 2.</div></div><div class='inputs'><label>Your answer <input data-v='[0.3333333333333333]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> 8 to what power gives 2? It must be a fraction, because 2 is smaller than 8.</div><ol class='steps'><li hidden>8 = 2<sup>3</sup>, so 2 is the cube root of 8</li><li hidden>The cube root is the power <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span></li><li hidden>8<sup>1/3</sup> = 2</li></ol><div class='ans' hidden><b>Answer:</b> <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p15'><div class='qh'><span class='num'>15</span><div class='q'>Evaluate log<sub>25</sub> 125.</div></div><div class='inputs'><label>Your answer <input data-v='[1.5]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Write both 25 and 125 as powers of 5.</div><ol class='steps'><li hidden>25 = 5<sup>2</sup> and 125 = 5<sup>3</sup></li><li hidden>(5<sup>2</sup>)<sup>k</sup> = 5<sup>3</sup>, so 2k = 3</li><li hidden>k = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>3</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>2</span></span></li></ol><div class='ans' hidden><b>Answer:</b> <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>3</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>2</span></span></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div></section>
+<section class='topic' id='t2' hidden><h2>3. Log rules</h2><div class='rem'><b>Remember:</b> Product: log(MN) = log M + log N. Quotient: log(M/N) = log M − log N. Power: log(M<sup>k</sup>) = k log M.</div><div class='card' id='p16'><div class='qh'><span class='num'>16</span><div class='q'>Expand log<sub>2</sub>(5x).</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Multiplication inside the log becomes addition outside.</div><ol class='steps'><li hidden>Product rule: log<sub>2</sub> 5 + log<sub>2</sub> x</li></ol><div class='ans' hidden><b>Answer:</b> log<sub>2</sub> 5 + log<sub>2</sub> x</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p17'><div class='qh'><span class='num'>17</span><div class='q'>Condense log<sub>3</sub> x − log<sub>3</sub> y.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Subtraction outside becomes division inside.</div><ol class='steps'><li hidden>Quotient rule: log<sub>3</sub>(x/y)</li></ol><div class='ans' hidden><b>Answer:</b> log<sub>3</sub>(x/y)</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p18'><div class='qh'><span class='num'>18</span><div class='q'>Condense, then evaluate log 4 + log 25.</div></div><div class='inputs'><label>Your answer <input data-v='[2]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Product rule first, then evaluate.</div><ol class='steps'><li hidden>log 4 + log 25 = log(4 · 25)</li><li hidden>= log 100</li><li hidden>10<sup>2</sup> = 100, so the answer is 2</li></ol><div class='ans' hidden><b>Answer:</b> 2</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p19'><div class='qh'><span class='num'>19</span><div class='q'>Condense, then evaluate log<sub>3</sub> 54 − log<sub>3</sub> 2.</div></div><div class='inputs'><label>Your answer <input data-v='[3]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Quotient rule first, then evaluate.</div><ol class='steps'><li hidden>log<sub>3</sub> 54 − log<sub>3</sub> 2 = log<sub>3</sub>(54 ÷ 2)</li><li hidden>= log<sub>3</sub> 27</li><li hidden>3<sup>3</sup> = 27, so the answer is 3</li></ol><div class='ans' hidden><b>Answer:</b> 3</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p20'><div class='qh'><span class='num'>20</span><div class='q'>Condense into one log: log a + 2log b − 3log c.</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Coefficients become powers first. Then plus goes on top, minus goes on the bottom.</div><ol class='steps'><li hidden>Power rule: log a + log b<sup>2</sup> − log c<sup>3</sup></li><li hidden>Product rule: log(ab<sup>2</sup>) − log c<sup>3</sup></li><li hidden>Quotient rule: log(<span class='fr'><span>ab<sup>2</sup></span><span>c<sup>3</sup></span></span>)</li></ol><div class='ans' hidden><b>Answer:</b> log(<span class='fr'><span>ab<sup>2</sup></span><span>c<sup>3</sup></span></span>)</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p21'><div class='qh'><span class='num'>21</span><div class='q'>Expand log(<span class='fr'><span>x<sup>4</sup></span><span>y</span></span>).</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Quotient rule first, then the power rule.</div><ol class='steps'><li hidden>log x<sup>4</sup> − log y</li><li hidden>4log x − log y</li></ol><div class='ans' hidden><b>Answer:</b> 4log x − log y</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p22'><div class='qh'><span class='num'>22</span><div class='q'>Which exponent rule matches the log rule log<sub>b</sub>(MN) = log<sub>b</sub> M + log<sub>b</sub> N? Why?</div></div><div class='inputs self'><span class='muted'>Work it out on paper, then reveal the steps or the answer to check.</span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> A log is an exponent. What happens to exponents when you multiply powers?</div><ol class='steps'><li hidden>b<sup>m</sup> · b<sup>n</sup> = b<sup>m+n</sup></li><li hidden>Multiplying the numbers adds their exponents, and a log is an exponent, so the logs add.</li></ol><div class='ans' hidden><b>Answer:</b> b<sup>m</sup> · b<sup>n</sup> = b<sup>m+n</sup>: multiplying adds exponents</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div></section>
+<section class='topic' id='t3' hidden><h2>4. Log graphs</h2><div class='rem'><b>Remember:</b> y = log<sub>b</sub>(x − h) + k moves right h and up k. The asymptote moves to x = h, and (1, 0) moves to (1 + h, k).</div><div class='card' id='p23'><div class='qh'><span class='num'>23</span><div class='q'>Fill in the table for y = log<sub>3</sub> x.</div></div><div class='inputs'><label>x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>9</span></span> <input data-v='[-2]' inputmode='text' autocomplete='off'></label><label>x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span> <input data-v='[-1]' inputmode='text' autocomplete='off'></label><label>x = 1 <input data-v='[0]' inputmode='text' autocomplete='off'></label><label>x = 3 <input data-v='[1]' inputmode='text' autocomplete='off'></label><label>x = 9 <input data-v='[2]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Ask: 3 to what power gives x?</div><ol class='steps'><li hidden>x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>9</span></span>: 3<sup>−2</sup> = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>9</span></span>, so y = −2</li><li hidden>x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>1</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>3</span></span>: y = −1</li><li hidden>x = 1: y = 0</li><li hidden>x = 3: y = 1</li><li hidden>x = 9: y = 2</li></ol><div class='ans' hidden><b>Answer:</b> −2, −1, 0, 1, 2</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p24'><div class='qh'><span class='num'>24</span><div class='q'>For y = log<sub>2</sub>(x + 4) − 3, find the asymptote and where (1, 0) moves.</div></div><div class='inputs'><label>asymptote x = <input data-v='[-4]' inputmode='text' autocomplete='off'></label><label>(1, 0) moves to x = <input data-v='[-3]' inputmode='text' autocomplete='off'></label><label>(1, 0) moves to y = <input data-v='[-3]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Inside the brackets moves left/right (the opposite way). Outside moves up/down.</div><ol class='steps'><li hidden>x + 4 means left 4</li><li hidden>− 3 means down 3</li><li hidden>The asymptote x = 0 moves to x = −4</li><li hidden>(1, 0) moves to (1 − 4, 0 − 3) = (−3, −3)</li></ol><div class='ans' hidden><b>Answer:</b> asymptote x = −4; (1, 0) → (−3, −3)</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p25'><div class='qh'><span class='num'>25</span><div class='q'>Describe the shift of y = log<sub>5</sub>(x − 2) + 6 from y = log<sub>5</sub> x.</div></div><div class='inputs'><label>right by <input data-v='[2]' inputmode='text' autocomplete='off'></label><label>up by <input data-v='[6]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Inside: opposite direction. Outside: same direction.</div><ol class='steps'><li hidden>x − 2: right 2</li><li hidden>+ 6: up 6</li></ol><div class='ans' hidden><b>Answer:</b> right 2, up 6</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p26'><div class='qh'><span class='num'>26</span><div class='q'>Use a log rule to rewrite y = log<sub>2</sub>(16x) as a shift of y = log<sub>2</sub> x. How far up does it move?</div></div><div class='inputs'><label>Your answer <input data-v='[4]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Product rule: split the 16 off.</div><ol class='steps'><li hidden>log<sub>2</sub>(16x) = log<sub>2</sub> 16 + log<sub>2</sub> x</li><li hidden>log<sub>2</sub> 16 = 4</li><li hidden>y = 4 + log<sub>2</sub> x: the graph moves up 4</li><li hidden>The asymptote stays at x = 0, and (1, 0) moves to (1, 4)</li></ol><div class='ans' hidden><b>Answer:</b> up 4</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div></section>
+<section class='topic' id='t4' hidden><h2>5. Solving exponential and log equations</h2><div class='rem'><b>Remember:</b> Same base? Set the exponents equal. One log? Rewrite as an exponential. log = log? Set the insides equal. Two logs on one side? Condense first.</div><div class='card' id='p27'><div class='qh'><span class='num'>27</span><div class='q'>Solve 2<sup>x</sup> = 128.</div></div><div class='inputs'><label>Your answer <input data-v='[7]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Write 128 as a power of 2.</div><ol class='steps'><li hidden>2<sup>7</sup> = 128</li><li hidden>2<sup>x</sup> = 2<sup>7</sup>, so x = 7</li></ol><div class='ans' hidden><b>Answer:</b> x = 7</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p28'><div class='qh'><span class='num'>28</span><div class='q'>Solve log<sub>4</sub> x = 3.</div></div><div class='inputs'><label>Your answer <input data-v='[64]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Rewrite as an exponential.</div><ol class='steps'><li hidden>4<sup>3</sup> = x</li><li hidden>x = 64</li></ol><div class='ans' hidden><b>Answer:</b> x = 64</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p29'><div class='qh'><span class='num'>29</span><div class='q'>Solve 3<sup>x+2</sup> = 81.</div></div><div class='inputs'><label>Your answer <input data-v='[2]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Write 81 as a power of 3, then set the exponents equal.</div><ol class='steps'><li hidden>81 = 3<sup>4</sup></li><li hidden>x + 2 = 4</li><li hidden>x = 2</li></ol><div class='ans' hidden><b>Answer:</b> x = 2</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p30'><div class='qh'><span class='num'>30</span><div class='q'>Solve log<sub>2</sub>(x − 3) = 4.</div></div><div class='inputs'><label>Your answer <input data-v='[19]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Rewrite as an exponential.</div><ol class='steps'><li hidden>2<sup>4</sup> = x − 3</li><li hidden>16 = x − 3</li><li hidden>x = 19</li></ol><div class='ans' hidden><b>Answer:</b> x = 19</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p31'><div class='qh'><span class='num'>31</span><div class='q'>Solve 16<sup>x</sup> = 8.</div></div><div class='inputs'><label>Your answer <input data-v='[0.75]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> 16 and 8 are both powers of 2.</div><ol class='steps'><li hidden>16 = 2<sup>4</sup> and 8 = 2<sup>3</sup></li><li hidden>2<sup>4x</sup> = 2<sup>3</sup></li><li hidden>4x = 3</li><li hidden>x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>3</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>4</span></span></li></ol><div class='ans' hidden><b>Answer:</b> x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>3</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>4</span></span></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p32'><div class='qh'><span class='num'>32</span><div class='q'>Solve log<sub>4</sub>(3x − 1) = log<sub>4</sub>(x + 5).</div></div><div class='inputs'><label>Your answer <input data-v='[3]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Same base on both sides: set the insides equal.</div><ol class='steps'><li hidden>3x − 1 = x + 5</li><li hidden>2x = 6</li><li hidden>x = 3</li></ol><div class='ans' hidden><b>Answer:</b> x = 3</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p33'><div class='qh'><span class='num'>33</span><div class='q'>Solve log<sub>6</sub> x + log<sub>6</sub> 4 = 2.</div></div><div class='inputs'><label>Your answer <input data-v='[9]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Two logs on one side: condense first.</div><ol class='steps'><li hidden>log<sub>6</sub>(4x) = 2</li><li hidden>6<sup>2</sup> = 4x</li><li hidden>36 = 4x</li><li hidden>x = 9</li></ol><div class='ans' hidden><b>Answer:</b> x = 9</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p34'><div class='qh'><span class='num'>34</span><div class='q'>Solve 25<sup>x</sup> = 125. Which method did you use?</div></div><div class='inputs'><label>Your answer <input data-v='[1.5]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Both are powers of 5.</div><ol class='steps'><li hidden>Same base: 25 = 5<sup>2</sup> and 125 = 5<sup>3</sup></li><li hidden>5<sup>2x</sup> = 5<sup>3</sup></li><li hidden>2x = 3, so x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>3</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>2</span></span></li></ol><div class='ans' hidden><b>Answer:</b> x = <span style='display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:0.9em;line-height:1.05;margin:0 0.5mm'><span style='padding:0 0.6mm'>3</span><span style='border-top:1px solid currentColor;padding:0 0.6mm'>2</span></span> (same base)</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div></section>
+<section class='topic' id='t5' hidden><h2>6. Log scales</h2><div class='rem'><b>Remember:</b> On a log scale, going up 1 means 10 times as much. Earthquake magnitude: M = log A, where A is how many times more the ground shakes than a tiny standard quake.</div><div class='card' id='p35'><div class='qh'><span class='num'>35</span><div class='q'>A quake has A = 10<sup>5</sup>. Find its magnitude.</div></div><div class='inputs'><label>Your answer <input data-v='[5]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> M = log A, and log(10<sup>5</sup>) is just the exponent.</div><ol class='steps'><li hidden>M = log(10<sup>5</sup>)</li><li hidden>M = 5</li></ol><div class='ans' hidden><b>Answer:</b> 5</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p36'><div class='qh'><span class='num'>36</span><div class='q'>A quake has magnitude 6. Find A.</div></div><div class='inputs'><label>Your answer <input data-v='[1000000]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Rewrite M = log A as an exponential.</div><ol class='steps'><li hidden>6 = log A</li><li hidden>10<sup>6</sup> = A</li><li hidden>A = 1 000 000</li></ol><div class='ans' hidden><b>Answer:</b> A = 10<sup>6</sup> = 1 000 000</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p37'><div class='qh'><span class='num'>37</span><div class='q'>How many times more does the ground shake in a magnitude 7 quake than a magnitude 4 quake?</div></div><div class='inputs'><label>Your answer <input data-v='[1000]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Each step up is 10 times more. How many steps?</div><ol class='steps'><li hidden>7 − 4 = 3 steps</li><li hidden>10<sup>3</sup> = 1000</li></ol><div class='ans' hidden><b>Answer:</b> 1000 times</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p38'><div class='qh'><span class='num'>38</span><div class='q'>A scale uses L = 10 · log R. Find L when R = 10<sup>4</sup>.</div></div><div class='inputs'><label>Your answer <input data-v='[40]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Find log R first, then multiply by 10.</div><ol class='steps'><li hidden>log(10<sup>4</sup>) = 4</li><li hidden>L = 10 · 4 = 40</li></ol><div class='ans' hidden><b>Answer:</b> 40</div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div><div class='card' id='p39'><div class='qh'><span class='num'>39</span><div class='q'>Same scale, L = 10 · log R. Find R when L = 80.</div></div><div class='inputs'><label>Your answer <input data-v='[100000000.0]' inputmode='text' autocomplete='off'></label><button class='btn chk'>Check</button><span class='fb'></span></div>
+<div class='tools'><button class='btn ghost hintb'>Hint</button><button class='btn ghost stepb'>Next step</button><button class='btn ghost ansb'>Show answer</button></div>
+<div class='hint' hidden><b>Hint:</b> Divide by 10 first, then rewrite as an exponential.</div><ol class='steps'><li hidden>80 = 10 · log R</li><li hidden>log R = 8</li><li hidden>R = 10<sup>8</sup></li></ol><div class='ans' hidden><b>Answer:</b> R = 10<sup>8</sup></div>
+<div class='self-mark'><button class='btn tiny gotit'>I got it ✓</button></div></div></section>
+</main>
+<footer>Tip: type fractions like 3/4. Negative numbers like −3 or -3 both work.</footer>
+<script>
+(function(){
+  var KEY = "log-practice-done-v1", done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { done = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} }
+  function parse(s){
+    s = String(s).trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/^x=/i, "").replace(/,/g, "");
+    if (!s) return NaN;
+    var m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    m = s.match(/^10\^(-?\d+(?:\.\d+)?)$/);
+    if (m) return Math.pow(10, parseFloat(m[1]));
+    if (/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+    return NaN;
+  }
+  function close(a, b){ return Math.abs(a - b) <= Math.max(0.011, Math.abs(b) * 1e-6); }
+  function refresh(){
+    var cards = document.querySelectorAll(".card"), total = 0;
+    cards.forEach(function(c){ var d = !!done[c.id]; c.classList.toggle("done", d); if (d) total++; });
+    document.getElementById("done").textContent = total;
+    document.getElementById("barfill").style.width = (100 * total / cards.length) + "%";
+    document.querySelectorAll(".topic").forEach(function(sec, i){
+      var cs = sec.querySelectorAll(".card"), k = 0;
+      cs.forEach(function(c){ if (done[c.id]) k++; });
+      var el = document.querySelector('.cnt[data-c="' + i + '"]');
+      if (el) el.textContent = k + "/" + cs.length;
+    });
+  }
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("on"); });
+      t.classList.add("on");
+      document.querySelectorAll(".topic").forEach(function(s, i){ s.hidden = String(i) !== t.dataset.t; });
+      window.scrollTo(0, 0);
+    });
+  });
+  document.querySelectorAll(".card").forEach(function(card){
+    var hintb = card.querySelector(".hintb"), stepb = card.querySelector(".stepb"), ansb = card.querySelector(".ansb");
+    var steps = card.querySelectorAll(".steps li"), shown = 0;
+    hintb.addEventListener("click", function(){ card.querySelector(".hint").hidden = false; hintb.disabled = true; });
+    stepb.addEventListener("click", function(){
+      if (shown < steps.length) { steps[shown].hidden = false; shown++; }
+      if (shown >= steps.length) stepb.disabled = true;
+    });
+    ansb.addEventListener("click", function(){
+      steps.forEach(function(s){ s.hidden = false; }); shown = steps.length; stepb.disabled = true;
+      card.querySelector(".ans").hidden = false; ansb.disabled = true;
+    });
+    var chk = card.querySelector(".chk");
+    if (chk) chk.addEventListener("click", function(){
+      var all = true;
+      card.querySelectorAll("input").forEach(function(inp){
+        var ok = false, v = parse(inp.value), acc = JSON.parse(inp.dataset.v);
+        acc.forEach(function(a){ if (!isNaN(v) && close(v, a)) ok = true; });
+        inp.classList.toggle("ok", ok); inp.classList.toggle("no", !ok); if (!ok) all = false;
+      });
+      var fb = card.querySelector(".fb");
+      fb.textContent = all ? "Correct!" : "Not yet. Try a hint or the next step.";
+      fb.className = "fb " + (all ? "ok" : "no");
+      if (all) { done[card.id] = true; save(); refresh(); }
+    });
+    card.querySelector(".gotit").addEventListener("click", function(){
+      done[card.id] = !done[card.id]; if (!done[card.id]) delete done[card.id]; save(); refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
